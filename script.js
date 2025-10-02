@@ -298,3 +298,4 @@ function applyThemeByTime(sunriseDate, sunsetDate) {
 // Default: Load Kolkata
 fetchWeather("Kolkata");
 document.body.classList.add('dark-theme');
+

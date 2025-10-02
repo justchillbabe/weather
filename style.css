@@ -1,0 +1,384 @@
+/* Background with animated gradient */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(-45deg, #141E30, #243B55, #1A2980, #26D0CE);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Main weather container */
+.weather-app {
+    width: 90%;
+    max-width: 420px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+/* Header */
+.weather-header h2 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.weather-header p {
+    margin: 5px 0 15px;
+    opacity: 0.9;
+}
+
+/* Temperature and Icon */
+.weather-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.temp {
+    font-size: 3.5rem;
+    margin-right: 10px;
+}
+
+#weather-icon {
+    width: 80px;
+    height: 80px;
+}
+
+/* Details */
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.details p {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+/* Search bar */
+.search {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.search input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+.search button {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00aaff;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search button:hover {
+    background: #0088cc;
+}
+
+/* Hourly Forecast */
+.hourly {
+    margin-top: 20px;
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.forecast-item {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s;
+}
+
+.forecast-item:hover {
+    transform: translateY(-5px);
+}
+
+.forecast-item img {
+    width: 40px;
+    height: 40px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .temp {
+        font-size: 2.8rem;
+    }
+
+    #weather-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    }
+}
+
+/* Light theme for daytime */
+body.light-theme {
+    background: linear-gradient(135deg, #f8ffae 0%, #43cea2 100%);
+    color: #222 !important;
+    transition: background 0.6s ease, color 0.6s ease;
+}
+
+body.light-theme .weather-app {
+    background: rgba(255, 255, 255, 0.441);
+    color: #222;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .weather-header h2,
+body.light-theme .weather-header p,
+body.light-theme .details p,
+body.light-theme .temp,
+body.light-theme .search input,
+body.light-theme .search button {
+    color: #222 !important;
+}
+
+body.light-theme .details p {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+}
+
+body.light-theme .forecast-item {
+    background: rgba(255, 255, 255, 0.6);
+    color: #222;
+    backdrop-filter: none;
+}
+
+body.light-theme #weather-icon {
+    filter: brightness(1.1);
+}
+
+body.light-theme .search button {
+    background: #43cea2;
+    color: #222;
+    transition: background 0.3s;
+    border-radius: 10px;
+}
+
+body.light-theme .search button:hover {
+    background: #a7e3bc;
+    color: #222;
+}
+
+body.light-theme .chart-container h3,
+body.light-theme footer {
+    color: #222;
+}
+
+/* Travel Planning Section */
+.travel-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+}
+
+.travel-section h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.travel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recommendation-card {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 12px;
+    border-left: 4px solid;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.rec-excellent { border-left-color: #4CAF50; }
+.rec-good { border-left-color: #8BC34A; }
+.rec-fair { border-left-color: #FFC107; }
+.rec-poor { border-left-color: #FF9800; }
+.rec-dangerous { border-left-color: #F44336; }
+
+.rec-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.rec-icon {
+    font-size: 1.2rem;
+}
+
+.rec-description {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+.loading {
+    text-align: center;
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* Light theme adjustments */
+body.light-theme .travel-section {
+    background: rgba(255, 255, 255, 0.6);
+    color: #222;
+}
+
+body.light-theme .travel-section h3 {
+    color: #222;
+}
+
+body.light-theme .recommendation-card {
+    background: rgba(255, 255, 255, 0.8);
+    color: #222;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .travel-section {
+        margin-top: 15px;
+        padding: 12px;
+    }
+    
+    .rec-header {
+        font-size: 0.9rem;
+    }
+    
+    .rec-description {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .travel-section h3 {
+        font-size: 1.1rem;
+    }
+    
+    .recommendation-card {
+        padding: 10px;
+    }
+}
+
+/* Animated Footer */
+.animated-footer {
+    animation: fadeInUp 2s ease-in-out;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite, fadeInUp 2s ease-in-out;
+    font-weight: bold;
+}
+
+.heart {
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    color: #ff6b6b;
+    -webkit-text-fill-color: #ff6b6b;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+body.light-theme .animated-footer {
+    background: linear-gradient(45deg, #e74c3c, #3498db, #9b59b6, #e67e22, #f39c12);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}

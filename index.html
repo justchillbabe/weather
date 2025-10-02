@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="weather-app">
+        <div class="weather-header">
+            <h2 id="city">Loading...</h2>
+            <p id="description">Detecting location...</p>
+        </div>
+
+        <div class="weather-main">
+            <div class="temp">
+                <span id="temperature">--</span><sup>°C</sup>
+            </div>
+            <img id="weather-icon" src="" alt="Weather Icon" />
+        </div>
+
+        <div class="details">
+            <p>Humidity: <span id="humidity">--</span>%</p>
+            <p>Wind: <span id="wind">--</span> km/h</p>
+            <p>Sunrise: <span id="sunrise">--</span></p>
+            <p>Sunset: <span id="sunset">--</span></p>
+        </div>
+
+        <div class="search">
+            <input type="text" id="cityInput" placeholder="Enter city">
+            <button id="searchBtn">Search</button>
+            <button id="locationBtn">📍</button>
+        </div>
+
+        <!-- Graph Section -->
+        <div class="chart-container">
+            <h3>Hourly Temperature Trend</h3>
+            <canvas id="forecastChart"></canvas>
+        </div>
+
+        <!-- Travel Planning Section -->
+        <div class="travel-section">
+            <h3>🧳 Travel Recommendations</h3>
+            <div id="travel-recommendations" class="travel-content">
+                <div class="loading">Analyzing weather conditions...</div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="animated-footer">Made with <span class="heart">❤️</span> by Tanisha</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
